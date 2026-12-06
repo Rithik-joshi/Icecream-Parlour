@@ -1,0 +1,391 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap");
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+}
+main {
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    background 0.65s,
+    color 0.65s;
+  overflow: hidden;
+}
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 40px;
+  padding: 12px 20px;
+}
+button:hover {
+  transform: translateY(-2px);
+}
+a {
+  text-decoration: none;
+}
+header {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  border-bottom: 1px solid #0002;
+}
+.logo {
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 0.8;
+  letter-spacing: -2px;
+}
+.logo span {
+  display: block;
+}
+nav {
+  display: flex;
+  gap: 36px;
+}
+.hero {
+  height: min(760px, 85vw);
+  min-height: 620px;
+  position: relative;
+  padding: 5%;
+}
+.eyebrow,
+small,
+.drag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.hero h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(90px, 15vw, 240px);
+  line-height: 0.77;
+  letter-spacing: -0.075em;
+  margin: 7% 0 0;
+  position: relative;
+}
+.model {
+  position: absolute;
+  inset: 0 13% 0 26%;
+  z-index: 1;
+  cursor: grab;
+}
+.hero-note {
+  position: absolute;
+  right: 5%;
+  bottom: 13%;
+  width: 220px;
+  z-index: 2;
+}
+.hero-note h2 {
+  font-size: 29px;
+  line-height: 1;
+  margin: 14px 0;
+}
+.solid {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  padding: 15px 22px;
+  border-radius: 40px;
+}
+.switcher {
+  position: absolute;
+  bottom: 8%;
+  left: 5%;
+  display: flex;
+  gap: 12px;
+  z-index: 2;
+}
+.switcher button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 2px solid transparent;
+}
+.switcher .selected {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+.drag {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ticker {
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 17px 0;
+  white-space: nowrap;
+}
+.ticker div {
+  width: max-content;
+  animation: marquee 28s linear infinite;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.flavors {
+  padding: 90px 5%;
+  background: #fffaf0;
+  color: #432b28;
+}
+.flavors h2,
+.story h2 {
+  font:
+    900 clamp(54px, 8vw, 115px)/0.95 "Playfair Display",
+    Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 20px 0 45px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.cards article {
+  padding: 20px;
+  border-radius: 140px 140px 16px 16px;
+}
+.mini {
+  height: 240px;
+  cursor: grab;
+}
+.cards h3 {
+  font-size: 25px;
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+.cards p {
+  min-height: 48px;
+}
+.story {
+  text-align: center;
+  padding: 110px 8%;
+}
+.story p {
+  max-width: 440px;
+  margin: 0 auto 30px;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 5%;
+  border-top: 1px solid #0002;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0006;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+}
+aside {
+  background: #fffaf0;
+  color: #432b28;
+  width: min(420px, 100%);
+  padding: 30px;
+  overflow: auto;
+}
+.bagline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #0002;
+}
+.bagline button {
+  font-size: 12px;
+}
+@media (max-width: 800px) {
+  nav {
+    display: none;
+  }
+  .hero {
+    height: 760px;
+    min-height: 0;
+  }
+  .hero h1 {
+    font-size: clamp(75px, 17vw, 130px);
+    margin-top: 45px;
+  }
+  .model {
+    inset: 140px 0 150px;
+  }
+  .hero-note {
+    bottom: 60px;
+    right: 5%;
+    width: 180px;
+  }
+  .switcher {
+    bottom: 85px;
+    gap: 8px;
+  }
+  .switcher button {
+    width: 24px;
+    height: 24px;
+  }
+  .drag {
+    bottom: 20px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mini {
+    height: 180px;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+@media (max-width: 420px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .mini {
+    height: 250px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker div {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
+.hero {
+  background: radial-gradient(
+    ellipse at 72% 40%,
+    #ffc5d8 0%,
+    #f38db5 58%,
+    #ed77a7 100%
+  );
+  color: #63203f;
+  min-height: 650px;
+  height: min(780px, 85vw);
+}
+.hero h1 {
+  font-size: clamp(64px, 8.3vw, 135px);
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  width: 43%;
+  margin-top: 10%;
+  z-index: 2;
+  pointer-events: none;
+}
+.hero .model {
+  inset: 0 0 5% 34%;
+  cursor: default;
+}
+.hero-note {
+  left: 5%;
+  right: auto;
+  bottom: 13%;
+  width: 260px;
+}
+.hero .switcher {
+  bottom: 5%;
+}
+.hero .drag {
+  left: 70%;
+  bottom: 5%;
+}
+.hero .solid {
+  background: #63203f;
+  color: #fff1f5;
+}
+@media (max-width: 800px) {
+  .hero {
+    height: 820px;
+    min-height: 0;
+  }
+  .hero h1 {
+    width: 100%;
+    font-size: clamp(58px, 12vw, 100px);
+    margin-top: 24px;
+  }
+  .hero .model {
+    inset: 190px -8% 190px -8%;
+  }
+  .hero-note {
+    bottom: 65px;
+    width: 90%;
+  }
+  .hero .switcher {
+    bottom: 20px;
+  }
+  .hero .drag {
+    display: none;
+  }
+}
+/* Hero text overlap fix */
+
+@media (min-width: 801px) {
+  .hero {
+    height: 800px;
+    min-height: 800px;
+  }
+
+  .hero h1 {
+    font-size: clamp(60px, 6.5vw, 110px);
+    line-height: 0.95;
+    width: 44%;
+    margin-top: 5%;
+    margin-bottom: 30px;
+  }
+
+  .hero-note {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 280px;
+    margin-top: 30px;
+  }
+
+  .hero .switcher {
+    bottom: 5%;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero h1 {
+    font-size: clamp(48px, 10vw, 80px);
+    line-height: 1;
+    margin-top: 24px;
+  }
+
+  .hero-note {
+    bottom: 80px;
+  }
+}
