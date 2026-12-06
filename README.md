@@ -44,7 +44,7 @@ storytelling, and creative digital design.
 
 ### Homepage — Meet the Scoop Squad
 
-![Icecream Parlour Homepage](./src/images/homepage.png)
+![Icecream Parlour Homepage](src/images/homepage.png)
 
 ### Flavour Collection
 
